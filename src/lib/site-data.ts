@@ -52,13 +52,13 @@ export const defaultSiteData: SiteData = {
     {
       id: "Sunlight",
       title: "Sunlight",
-      image: "/sunlight.jpg",
+      image: "/sunlight.JPG",
       description: "Shot in Kowloon Park",
     },
     {
       id: "Huang Yueyang in Sunligt",
       title: "My GF",
-      image: "/HYY_in_Sunlight.jpg",
+      image: "/HYY_in_Sunlight.CR2",
       description: "Shot in Kowloon Park",
     },
     {

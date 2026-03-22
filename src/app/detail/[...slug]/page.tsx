@@ -5,8 +5,11 @@ import { useEffect, useMemo, useState } from "react";
 import { useParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
+import { SafeImage } from "@/components/safe-image";
 import { defaultSiteData, PortfolioItem, GalleryItem } from "@/lib/site-data";
-import { detailAccent, Locale, localeContent, localeOptions, SectionId } from "@/lib/site-content";
+import { normalizeImageUrl } from "@/lib/normalize-image-url";
+import { LanguageDropdown } from "@/components/language-dropdown";
+import { detailAccent, Locale, localeContent, SectionId } from "@/lib/site-content";
 import { resolveLocalePack, SiteOverrides, LocaleOverride } from "@/lib/site-overrides";
 
 const isSectionId = (value: string): value is SectionId => {
@@ -51,12 +54,12 @@ export default function DetailPage() {
       .then((data) => {
         const p: PortfolioItem[] = (data.portfolio ?? []).map((r: Record<string, unknown>) => ({
           id: r.id as string, title: r.title as string,
-          subtitle: (r.subtitle as string) ?? "", image: (r.image as string) ?? "/placeholder-image.svg",
+          subtitle: (r.subtitle as string) ?? "", image: normalizeImageUrl(r.image as string | undefined),
           description: (r.description as string) ?? "",
         }));
         const g: GalleryItem[] = (data.gallery ?? []).map((r: Record<string, unknown>) => ({
           id: r.id as string, title: r.title as string,
-          image: (r.image as string) ?? "/placeholder-image.svg",
+          image: normalizeImageUrl(r.image as string | undefined),
           description: (r.description as string) ?? "",
         }));
         if (p.length > 0 || g.length > 0) {
@@ -112,17 +115,12 @@ export default function DetailPage() {
           <ArrowLeft size={16} />
           {content.backHome}
         </Link>
-        <select
-          className="language-select detail-lang"
-          value={locale}
-          onChange={(event) => setLocale(event.target.value as Locale)}
-        >
-          {localeOptions.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
+        <LanguageDropdown
+          variant="detail"
+          locale={locale}
+          onChange={setLocale}
+          label={content.languageLabel}
+        />
       </header>
 
       {!isCollection && (
@@ -146,7 +144,7 @@ export default function DetailPage() {
                   href={`/detail/${main}/${entry.id}?direction=right`}
                   className="collection-item"
                 >
-                  <img src={entry.image} alt={entry.title} loading="lazy" />
+                  <SafeImage src={entry.image} alt={entry.title} loading="lazy" />
                   <h3>{entry.title}</h3>
                   <span>{entry.subtitle}</span>
                 </Link>
@@ -158,7 +156,7 @@ export default function DetailPage() {
                   href={`/detail/${main}/${entry.id}?direction=right`}
                   className="collection-item"
                 >
-                  <img src={entry.image} alt={entry.title} loading="lazy" />
+                  <SafeImage src={entry.image} alt={entry.title} loading="lazy" />
                   <h3>{entry.title}</h3>
                   <span>{entry.description}</span>
                 </Link>
@@ -173,7 +171,7 @@ export default function DetailPage() {
           <h1>{portfolioItem.title}</h1>
           <h2>{portfolioItem.subtitle}</h2>
           <div className="detail-media">
-            <img src={portfolioItem.image} alt={portfolioItem.title} loading="lazy" />
+            <SafeImage src={portfolioItem.image} alt={portfolioItem.title} loading="lazy" />
           </div>
           <p>{portfolioItem.description}</p>
           {portfolioItem.asset_url && (
@@ -193,7 +191,7 @@ export default function DetailPage() {
           <h1>{galleryItem.title}</h1>
           <h2>{section.subtitle}</h2>
           <div className="detail-media">
-            <img src={galleryItem.image} alt={galleryItem.title} loading="lazy" />
+            <SafeImage src={galleryItem.image} alt={galleryItem.title} loading="lazy" />
           </div>
           <p>{galleryItem.description}</p>
           {galleryItem.asset_url && (

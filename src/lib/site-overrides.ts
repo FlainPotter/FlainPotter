@@ -1,4 +1,5 @@
 import { Locale, LocalePack, SectionId, localeContent } from "@/lib/site-content";
+import { DEFAULT_PROFILE_IMAGE } from "./default-profile-image";
 import { getSupabase, isSupabaseConfigured } from "./supabase";
 
 export type LocaleOverride = {
@@ -8,7 +9,6 @@ export type LocaleOverride = {
   navHeading?: string;
   languageLabel?: string;
   themeLabel?: string;
-  adminLabel?: string;
   sections?: Partial<Record<SectionId, Partial<LocalePack["sections"][number]>>>;
 };
 
@@ -28,13 +28,13 @@ export async function fetchSiteOverrides(): Promise<SiteOverrides> {
 }
 
 export async function fetchProfileImage(): Promise<string> {
-  if (!isSupabaseConfigured()) return "/profile-photo.svg";
+  if (!isSupabaseConfigured()) return DEFAULT_PROFILE_IMAGE;
   const { data } = await getSupabase()
     .from("site_settings")
     .select("value")
     .eq("key", "profile_image")
     .single();
-  return data?.value ?? "/profile-photo.svg";
+  return data?.value ?? DEFAULT_PROFILE_IMAGE;
 }
 
 export const resolveLocalePack = (locale: Locale, overrides: SiteOverrides): LocalePack => {

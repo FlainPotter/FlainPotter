@@ -39,7 +39,6 @@ export type LocalePack = {
   backHome: string;
   languageLabel: string;
   themeLabel: string;
-  adminLabel: string;
   guestbook: {
     placeholderName: string;
     placeholderMessage: string;
@@ -158,7 +157,6 @@ const COMMON: Record<
     backHome: "返回主页",
     languageLabel: "语言",
     themeLabel: "主题",
-    adminLabel: "后台",
   },
   en: {
     localeLabel: "English",
@@ -169,7 +167,6 @@ const COMMON: Record<
     backHome: "Back to home",
     languageLabel: "Language",
     themeLabel: "Theme",
-    adminLabel: "Admin",
   },
   ja: {
     localeLabel: "日本語",
@@ -180,7 +177,6 @@ const COMMON: Record<
     backHome: "ホームへ戻る",
     languageLabel: "言語",
     themeLabel: "テーマ",
-    adminLabel: "管理",
   },
   ko: {
     localeLabel: "한국어",
@@ -191,7 +187,6 @@ const COMMON: Record<
     backHome: "홈으로",
     languageLabel: "언어",
     themeLabel: "테마",
-    adminLabel: "관리",
   },
   fr: {
     localeLabel: "Francais",
@@ -202,7 +197,6 @@ const COMMON: Record<
     backHome: "Retour accueil",
     languageLabel: "Langue",
     themeLabel: "Theme",
-    adminLabel: "Admin",
   },
   de: {
     localeLabel: "Deutsch",
@@ -213,7 +207,6 @@ const COMMON: Record<
     backHome: "Zur Startseite",
     languageLabel: "Sprache",
     themeLabel: "Thema",
-    adminLabel: "Admin",
   },
   es: {
     localeLabel: "Espanol",
@@ -224,7 +217,6 @@ const COMMON: Record<
     backHome: "Volver al inicio",
     languageLabel: "Idioma",
     themeLabel: "Tema",
-    adminLabel: "Admin",
   },
   pt: {
     localeLabel: "Portugues",
@@ -235,7 +227,6 @@ const COMMON: Record<
     backHome: "Voltar ao inicio",
     languageLabel: "Idioma",
     themeLabel: "Tema",
-    adminLabel: "Admin",
   },
   ru: {
     localeLabel: "Русский",
@@ -246,7 +237,6 @@ const COMMON: Record<
     backHome: "На главную",
     languageLabel: "Язык",
     themeLabel: "Тема",
-    adminLabel: "Админ",
   },
   ar: {
     localeLabel: "العربية",
@@ -257,7 +247,6 @@ const COMMON: Record<
     backHome: "العودة للرئيسية",
     languageLabel: "اللغة",
     themeLabel: "الوضع",
-    adminLabel: "الادارة",
   },
   hi: {
     localeLabel: "हिन्दी",
@@ -268,7 +257,6 @@ const COMMON: Record<
     backHome: "होम पर वापस",
     languageLabel: "भाषा",
     themeLabel: "थीम",
-    adminLabel: "एडमिन",
   },
 };
 
@@ -319,7 +307,7 @@ export const localeContent: Record<Locale, LocalePack> = (Object.keys(COMMON) as
     acc[locale] = {
       ...COMMON[locale],
       name: "YOUR NAME",
-      role: "PLACEHOLDER ROLE",
+      role: "",
       sections: buildSections(locale),
       guestbook: GUESTBOOK_I18N[locale],
       hidden: HIDDEN_I18N[locale],

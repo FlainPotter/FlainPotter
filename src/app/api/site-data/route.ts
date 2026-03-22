@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { DEFAULT_PROFILE_IMAGE } from "@/lib/default-profile-image";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +18,7 @@ export async function GET() {
       portfolio: [],
       gallery: [],
       overrides: [],
-      profileImage: "/profile-photo.svg",
+      profileImage: DEFAULT_PROFILE_IMAGE,
     });
   }
 
@@ -32,6 +33,6 @@ export async function GET() {
     portfolio: portfolioRes.data ?? [],
     gallery: galleryRes.data ?? [],
     overrides: overridesRes.data ?? [],
-    profileImage: settingsRes.data?.value ?? "/profile-photo.svg",
+    profileImage: settingsRes.data?.value ?? DEFAULT_PROFILE_IMAGE,
   });
 }

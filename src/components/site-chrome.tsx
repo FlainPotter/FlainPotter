@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { Locale, SectionId, localeContent, localeOptions } from "@/lib/site-content";
+import { Locale, SectionId, localeContent } from "@/lib/site-content";
 import { resolveLocalePack, SiteOverrides, LocaleOverride } from "@/lib/site-overrides";
+import { LanguageDropdown } from "@/components/language-dropdown";
+import { AmbientAudio } from "@/components/ambient-audio";
 
 export function SiteChrome() {
   const pathname = usePathname();
@@ -97,23 +98,8 @@ export function SiteChrome() {
       </aside>
 
       <header className="top-menu global-fixed">
-        <div className="language-wrap">
-          <label htmlFor="global-language-select">{content.languageLabel}</label>
-          <select
-            id="global-language-select"
-            className="language-select"
-            value={locale}
-            onChange={(event) => setLocale(event.target.value as Locale)}
-          >
-            {localeOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-          <ChevronDown size={14} />
-        </div>
-
+        <LanguageDropdown locale={locale} onChange={setLocale} label={content.languageLabel} />
+        <AmbientAudio />
         <button
           className={`theme-switch ${theme === "light" ? "light" : "dark"}`}
           onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
@@ -125,10 +111,6 @@ export function SiteChrome() {
             <span className="switch-thumb" />
           </span>
         </button>
-
-        <Link href="/admin" className="top-btn">
-          {content.adminLabel}
-        </Link>
       </header>
     </>
   );
