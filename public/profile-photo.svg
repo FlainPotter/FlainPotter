@@ -1,0 +1,19 @@
+<svg width="800" height="800" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10171f"/>
+      <stop offset="100%" stop-color="#2a3643"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="72%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#d8ff2f" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#00e1ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <rect width="800" height="800" fill="url(#shine)"/>
+  <circle cx="400" cy="305" r="125" fill="#95a1af" opacity="0.82"/>
+  <path d="M170 694C191 577 283 498 400 498C517 498 609 577 630 694" fill="#95a1af" opacity="0.82"/>
+  <text x="50%" y="760" fill="#dce4eb" text-anchor="middle" font-size="40" letter-spacing="4">
+    REPLACE WITH YOUR PHOTO
+  </text>
+</svg>

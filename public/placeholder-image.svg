@@ -1,0 +1,13 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d2731"/>
+      <stop offset="100%" stop-color="#586675"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect x="80" y="80" width="1040" height="640" rx="24" fill="none" stroke="#d9e0e8" stroke-opacity="0.4" stroke-width="4"/>
+  <text x="50%" y="50%" fill="#e6edf5" text-anchor="middle" font-size="54" letter-spacing="4" dominant-baseline="middle">
+    PLACEHOLDER IMAGE
+  </text>
+</svg>
