@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [https://www.flainpotter.com/](https://www.flainpotter.com/).
 
 ## 2) Admin Usage
 
